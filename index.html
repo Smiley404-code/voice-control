@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Control</title>
+<style>
+:root{color-scheme:dark}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f1115;color:#e8ecf1}
+main{max-width:32rem;padding:2rem}
+h1{font-size:1.6rem;margin:0 0 .6rem}
+p{line-height:1.55;color:#aab4c0;margin:.5rem 0}
+a{color:#7cc4ff}
+</style>
+</head>
+<body>
+<main>
+<h1>Voice Control</h1>
+<p>Update check for the Voice Control Android app.</p>
+<p>The app reads <a href="version.json">version.json</a> to see whether a newer build is available.</p>
+<p>Current: <span id="v">loading</span></p>
+</main>
+<script>
+fetch('version.json',{cache:'no-store'})
+  .then(function(r){return r.json()})
+  .then(function(j){document.getElementById('v').textContent=j.versionName+' (build '+j.versionCode+')'})
+  .catch(function(){document.getElementById('v').textContent='unavailable'});
+</script>
+</body>
+</html>
